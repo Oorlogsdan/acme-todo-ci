@@ -1,0 +1,28 @@
+permissions:
+  contents: read
+
+name: test-ci
+
+on: 
+  push: 
+    branches: [ main ]
+  pull_request: 
+
+jobs:
+  vraag2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "code ophalen"
+        uses: actions/checkout@v4
+
+      - name: "Node.js 24 instaleren"
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: "dependencies installeren"
+        run: npm install
+
+      - name: "Tests uitvoeren"
+        run: npm test
