@@ -1,0 +1,22 @@
+name: acme-todo-ci
+
+
+on:
+  push:
+
+
+jobs:
+  vraag1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Hostname"
+        run: echo "$(hostname)"
+
+      - name: "Gebruiker"
+        run: echo "$(whoami)"
+
+      - name: "Besturingsysteem"
+        run: echo "$(uname -a)"
+
+      - name: "Map-inhoud"
+        run: ls -la
